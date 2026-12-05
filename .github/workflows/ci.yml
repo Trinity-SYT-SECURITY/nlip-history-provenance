@@ -1,0 +1,11 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6.4.3
+      - run: uv sync --frozen
+      - run: make repro
+      - run: make test
